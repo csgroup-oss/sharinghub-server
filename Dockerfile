@@ -1,4 +1,4 @@
-FROM python:3.11-slim-bookworm AS installer
+FROM python:3.12-slim-trixie AS installer
 
 WORKDIR /usr/src/app
 
@@ -14,7 +14,7 @@ RUN apt-get update && \
 COPY . .
 RUN pip wheel --no-cache-dir --wheel-dir /usr/src/app/wheels .[prod]
 
-FROM python:3.11-slim-bookworm
+FROM python:3.12-slim-trixie
 
 ARG VERSION=latest
 
@@ -25,7 +25,6 @@ ENV PYTHONUNBUFFERED=1
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends mailcap && \
-    pip install --no-cache-dir --upgrade pip setuptools && \
     rm -rf /var/lib/apt/lists/*
 
 COPY resources/gunicorn.conf.py /etc/gunicorn.conf.py
